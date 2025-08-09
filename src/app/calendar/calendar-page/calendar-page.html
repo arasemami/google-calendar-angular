@@ -1,0 +1,64 @@
+<div class="calendar-container">
+  <h2>{{ currentYear }} / {{ currentMonth + 1 }}</h2>
+
+  <div #calendarGrid class="calendar-grid">
+    <div
+      class="day-column"
+      *ngFor="let day of daysInMonth"
+      cdkDropList
+      [id]="day"
+      [cdkDropListData]="appointmentsForDay(day)"
+      [cdkDropListConnectedTo]="connectedDropLists"
+      (cdkDropListDropped)="drop($event)"
+    >
+      <div class="day-header">{{ day | date: 'd' }}</div>
+
+      <button
+        mat-mini-fab
+        color="primary"
+        class="add-btn"
+        (click)="openAddDialog(day)"
+        aria-label="Add appointment"
+        type="button"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+
+      <div class="appointments-list">
+        <div
+          *ngFor="let appointment of appointmentsForDay(day)"
+          cdkDrag
+          [cdkDragData]="appointment"
+          class="appointment-item"
+          (cdkDragMoved)="onDragMoved($event)"
+          matTooltip="{{ appointment.description || '' }}"
+          matTooltipPosition="above"
+        >
+          {{ appointment.time ? appointment.time + ' - ' : '' }}{{ appointment.title }}
+
+          <button
+            mat-icon-button
+            color="primary"
+            class="edit-btn"
+            (click)="openAddDialog(day, appointment)"
+            aria-label="Edit appointment"
+            type="button"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button
+            mat-icon-button
+            color="warn"
+            class="delete-btn"
+            (click)="deleteAppointment(appointment.id)"
+            aria-label="Delete appointment"
+            type="button"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

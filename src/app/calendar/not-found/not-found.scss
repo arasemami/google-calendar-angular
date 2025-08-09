@@ -1,0 +1,120 @@
+ .notfound-container {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+
+    .error-code {
+      font-size: 10rem;
+      font-weight: 900;
+      letter-spacing: 1rem;
+      animation: pulse 2s infinite;
+      user-select: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { color: #fff; }
+      50% { color: #3fffbf; }
+    }
+
+    .error-message {
+      font-size: 2.5rem;
+      margin-top: -20px;
+      font-weight: 600;
+      text-shadow: 0 0 5px #3fffbf;
+    }
+
+    .error-description {
+      margin-top: 12px;
+      font-size: 1.25rem;
+      color: #b0e0d3cc;
+      max-width: 400px;
+    }
+
+    .btn-home {
+      margin-top: 30px;
+      padding: 12px 28px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #3fffbf;
+      color: #002a2a;
+      box-shadow: 0 5px 15px #3fffbfaa;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      user-select: none;
+    }
+    .btn-home:hover {
+      background: #26c6a9;
+      transform: scale(1.1);
+    }
+
+    /* Astronaut illustration */
+    .astronaut {
+      position: absolute;
+      bottom: 10vh;
+      right: 10vw;
+      width: 120px;
+      height: 180px;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 4px #3fffbfcc);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .helmet {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a5f9e6, #065c57);
+      border: 5px solid #3fffbf;
+      margin: 0 auto;
+      box-shadow: inset 0 5px 10px #34b39b;
+    }
+    .body {
+      width: 50px;
+      height: 80px;
+      background: linear-gradient(135deg, #06796f, #004d44);
+      border-radius: 20px;
+      margin: 8px auto 0;
+      box-shadow: 0 0 10px #26c6a9aa;
+      position: relative;
+    }
+    .jetpack {
+      position: absolute;
+      width: 30px;
+      height: 60px;
+      background: #3fffbf;
+      right: -25px;
+      bottom: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #3fffbfcc;
+      animation: jetpack-flame 1s infinite alternate;
+    }
+    @keyframes jetpack-flame {
+      0% { box-shadow: 0 0 10px #3fffbfcc; }
+      100% { box-shadow: 0 0 30px #3fffbfcc; }
+    }
+
+    .stars {
+      position: absolute;
+      top: -40px;
+      left: -30px;
+      font-size: 1rem;
+      color: #3fffbf88;
+      user-select: none;
+      animation: twinkle 3s linear infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }

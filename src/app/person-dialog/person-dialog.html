@@ -1,0 +1,60 @@
+<div class="backdrop" (click)="cancel()"></div>
+<div class="dialog" (click)="$event.stopPropagation()">
+  <h2>{{ isEditMode ? 'ویرایش شخص' : 'افزودن شخص' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>نام</mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-error *ngIf="form.get('firstName')?.invalid && form.get('firstName')?.touched">
+        نام الزامی است.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>نام خانوادگی</mat-label>
+      <input matInput formControlName="lastName" />
+      <mat-error *ngIf="form.get('lastName')?.invalid && form.get('lastName')?.touched">
+        نام خانوادگی الزامی است.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>سن</mat-label>
+      <input matInput type="number" formControlName="age" min="1" />
+      <mat-error *ngIf="form.get('age')?.invalid && form.get('age')?.touched">
+        سن باید عددی مثبت باشد.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>جنسیت</mat-label>
+      <mat-select formControlName="sex" >
+        <mat-option [value]="null" disabled>انتخاب کنید</mat-option>
+        <mat-option [value]="0">مرد</mat-option>
+        <mat-option [value]="1">زن</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('sex')?.invalid && form.get('sex')?.touched">
+        لطفا جنسیت را انتخاب کنید.
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>وضعیت</mat-label>
+      <mat-select formControlName="status" >
+        <mat-option [value]="null" disabled>انتخاب کنید</mat-option>
+        <mat-option [value]="0">غیرفعال</mat-option>
+        <mat-option [value]="1">فعال</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('status')?.invalid && form.get('status')?.touched">
+        لطفا وضعیت را انتخاب کنید.
+      </mat-error>
+    </mat-form-field>
+
+    <div class="buttons">
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">ذخیره</button>
+      <button mat-stroked-button type="button" (click)="cancel()">انصراف</button>
+    </div>
+
+  </form>
+</div>

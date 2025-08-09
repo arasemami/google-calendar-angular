@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>Add Event</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="appointment-form" novalidate>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Event Title</mat-label>
+    <input matInput placeholder="Event Title" formControlName="title" required />
+    <mat-error *ngIf="form.get('title')?.hasError('required')">
+      Please enter a title!
+    </mat-error>
+  </mat-form-field>
+
+  <div class="time-group">
+    <mat-form-field appearance="outline" class="time-select">
+      <mat-label>Start Hour</mat-label>
+      <mat-select formControlName="startHour" required>
+        <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('startHour')?.invalid">Please select a valid hour</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="time-select">
+      <mat-label>Start Minute</mat-label>
+      <mat-select formControlName="startMinute" required>
+        <mat-option *ngFor="let m of minutes" [value]="m">{{ m < 10 ? '0' + m : m }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('startMinute')?.invalid">Please select a valid minute</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="time-group">
+    <mat-form-field appearance="outline" class="time-select">
+      <mat-label>End Hour</mat-label>
+      <mat-select formControlName="endHour" required>
+        <mat-option *ngFor="let h of hours" [value]="h">{{ h }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('endHour')?.invalid">Please select a valid hour</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="time-select">
+      <mat-label>End Minute</mat-label>
+      <mat-select formControlName="endMinute" required>
+        <mat-option *ngFor="let m of minutes" [value]="m">{{ m < 10 ? '0' + m : m }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('endMinute')?.invalid">Please select a valid minute</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="form.errors?.['invalidRange']" class="error-msg" role="alert">
+    Start time must be before end time.
+  </div>
+
+  <div class="actions">
+    <button mat-button type="button" (click)="dialogRef.close()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
+  </div>
+</form>

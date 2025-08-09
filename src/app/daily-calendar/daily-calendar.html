@@ -1,0 +1,45 @@
+<div class="day-calendar-container">
+  <div class="header">
+    <button (click)="prevDay()">Previous Day</button>
+    <h2>Daily Calendar - {{ dayStart | date: 'yyyy/MM/dd' }}</h2>
+    <button (click)="nextDay()">Next Day</button>
+  </div>
+
+  <button (click)="openDialog()" class="add-event-btn">Add Event</button>
+
+  <div class="timeline-container">
+    <div class="hours-column">
+      <div *ngFor="let h of hours" class="hour-cell">{{ h }}:00</div>
+    </div>
+
+    <div class="events-column">
+      <div
+        *ngFor="let event of events"
+        class="event-item"
+        [style.top.px]="getTop(event)"
+        [style.height.px]="getHeight(event)"
+        [style.left.%]="event.left"
+        [style.width.%]="event.width"
+        [title]="event.title"
+        (mousedown)="startDragging($event, event)"
+      >
+        <div class="event-info">
+          <div class="event-title">{{ event.title }}</div>
+          <div class="event-time">
+            {{ event.start | date: 'HH:mm' }} - {{ event.end | date: 'HH:mm' }}
+          </div>
+        </div>
+
+        <div class="event-actions">
+          <button (click)="openDialog(event)" title="Edit" mat-icon-button>✏️</button>
+          <button (click)="deleteEvent(event.id)" title="Delete" mat-icon-button>🗑️</button>
+        </div>
+
+        <div
+          class="resize-handle"
+          (mousedown)="startResizing($event, event)"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>

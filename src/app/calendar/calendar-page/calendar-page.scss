@@ -1,0 +1,145 @@
+html, body, :host {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.calendar-container {
+  height: 100vh; /* ارتفاع کامل صفحه */
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  box-sizing: border-box;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  user-select: none;
+}
+
+h2 {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+/* کانتینر روزها */
+.calendar-grid {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto; /* اسکرول افقی */
+  height: calc(100% - 60px); /* 60px برای h2 و padding */
+  gap: 12px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+}
+
+/* هر ستون روز ارتفاع کامل بگیره */
+.day-column {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  min-width: 140px;
+  height: 100%; /* ارتفاع کامل والد */
+  padding: 8px;
+  position: relative;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* جلوگیری از کوچک شدن ستون‌ها */
+  scroll-snap-align: start; /* برای اسکرول نرم */
+}
+
+.day-column:hover {
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.15);
+}
+
+/* هدر روز */
+.day-header {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1976d2;
+  margin-bottom: 8px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* دکمه افزودن */
+.add-btn {
+  align-self: flex-end;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+/* لیست قرارها باید اسکرول داخلی داشته باشه */
+.day-column > .appointments-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px; /* برای جلوگیری از کات شدن scrollbar */
+}
+
+/* استایل هر قرار */
+.appointment-item {
+  background-color: #e3f2fd;
+  border: 1px solid #1976d2;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 2px rgba(25, 118, 210, 0.3);
+  transition: background-color 0.2s ease;
+  word-break: break-word;
+}
+
+.appointment-item:active {
+  cursor: grabbing;
+  background-color: #64b5f6;
+}
+
+.delete-btn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin-left: 8px;
+  color: #c62828;
+}
+.appointment-time {
+  font-weight: bold;
+  margin-right: 6px;
+  color: #1976d2; 
+}
+
+
+@media (max-width: 600px) {
+  .day-column {
+    min-width: 120px;
+  }
+  .day-header {
+    font-size: 1rem;
+  }
+  .add-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .appointment-item {
+    font-size: 0.85rem;
+    padding: 4px 6px;
+  }
+  .delete-btn {
+    width: 20px;
+    height: 20px;
+  }
+}

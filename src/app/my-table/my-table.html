@@ -1,0 +1,82 @@
+<div style="margin-bottom: 1rem; padding: 10px;">
+  <button (click)="openAddDialog()">افزودن مورد جدید</button>
+</div>
+
+<table class="my-table" border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th (click)="changeSort('firstName')" style="cursor:pointer;">
+        نام
+        <span *ngIf="sortColumn === 'firstName'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="changeSort('lastName')" style="cursor:pointer;">
+        نام خانوادگی
+        <span *ngIf="sortColumn === 'lastName'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="changeSort('age')" style="cursor:pointer;">
+        سن
+        <span *ngIf="sortColumn === 'age'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="changeSort('sex')" style="cursor:pointer;">
+        جنسیت
+        <span *ngIf="sortColumn === 'sex'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="changeSort('status')" style="cursor:pointer;">
+        وضعیت
+        <span *ngIf="sortColumn === 'status'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th>عملیات</th>
+    </tr>
+    <tr>
+      <th><input type="text" placeholder="فیلتر نام" (input)="onFilterChange('firstName', $any($event.target).value)" /></th>
+      <th><input type="text" placeholder="فیلتر نام خانوادگی" (input)="onFilterChange('lastName', $any($event.target).value)" /></th>
+      <th><input type="text" placeholder="فیلتر سن" (input)="onFilterChange('age', $any($event.target).value)" /></th>
+      <th>
+        <select (change)="onFilterChange('sex', $any($event.target).value)">
+          <option value="">همه جنسیت‌ها</option>
+          <option value="مرد">مرد</option>
+          <option value="زن">زن</option>
+        </select>
+      </th>
+      <th>
+        <select (change)="onFilterChange('status', $any($event.target).value)">
+          <option value="">همه وضعیت‌ها</option>
+          <option value="فعال">فعال</option>
+          <option value="غیرفعال">غیرفعال</option>
+        </select>
+      </th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let person of pagedPeople; let i = index">
+      <td>{{ person.firstName }}</td>
+      <td>{{ person.lastName }}</td>
+      <td>{{ person.age }}</td>
+      <td>{{ sexLabel(person.sex) }}</td>
+      <td>{{ statusLabel(person.status) }}</td>
+      <td>
+        <button (click)="openEditDialog(i)">ویرایش</button>
+        <button (click)="delete(i)">حذف</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="pagination" style="margin-top: 10px;">
+  <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">قبلی</button>
+  <span>صفحه {{ currentPage }} از {{ totalPages }}</span>
+  <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">بعدی</button>
+</div>
+
+<div class="query-params" style="margin-top: 10px;">
+  Search Query: {{ queryParams || '(...)' }}
+</div>
+
+<!-- Person Dialog -->
+<app-person-dialog
+  *ngIf="dialogVisible"
+  [initialData]="dialogData"
+  (saved)="onDialogSaved($event)"
+  (cancelled)="onDialogCancelled()"
+></app-person-dialog>
